@@ -8,19 +8,25 @@ node_modules/
 # ============================================
 frontend/dist/
 backend/dist/
+.angular/
+*.tsbuildinfo
 
 # ============================================
-# Database files
+# Database
 # ============================================
 *.sqlite
 *.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite-journal
 *.db
 
 # ============================================
 # Environment & secrets
 # ============================================
 .env
-.env.*
+.env.local
+.env.*.local
 !.env.example
 
 # ============================================
@@ -31,8 +37,14 @@ backend/dist/
 *.swp
 *.swo
 *~
+
+# ============================================
+# OS
+# ============================================
 .DS_Store
 Thumbs.db
+ehthumbs.db
+Desktop.ini
 
 # ============================================
 # Logs
@@ -40,13 +52,8 @@ Thumbs.db
 logs/
 *.log
 npm-debug.log*
-
-# ============================================
-# OS
-# ============================================
-.DS_Store
-ehthumbs.db
-Desktop.ini
+yarn-debug.log*
+yarn-error.log*
 
 # ============================================
 # Coverage & tests
@@ -58,7 +65,6 @@ coverage/
 # Cache
 # ============================================
 .cache/
-.angular/
 .eslintcache
 
 # ============================================
@@ -66,3 +72,4 @@ coverage/
 # ============================================
 *.tgz
 *.tar.gz
+package-lock.json
