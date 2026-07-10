@@ -1,0 +1,37 @@
+<h2>Estaciones</h2>
+
+<form (ngSubmit)="guardar()">
+  <input type="text" [(ngModel)]="form.nombre" name="nombre" placeholder="Nombre" required>
+  <input type="text" [(ngModel)]="form.direccion" name="direccion" placeholder="Dirección" required>
+  <input type="number" [(ngModel)]="form.capacidad" name="capacidad" placeholder="Capacidad" min="1" required>
+  <input type="text" [(ngModel)]="form.ciudad" name="ciudad" placeholder="Ciudad" required>
+
+  <button type="submit" class="btn-primary">{{ editando ? 'Actualizar' : 'Agregar' }}</button>
+  <button type="button" class="btn-secondary" *ngIf="editando" (click)="cancelar()">Cancelar</button>
+</form>
+
+<p class="error-msg" *ngIf="error">{{ error }}</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th><th>Nombre</th><th>Dirección</th><th>Capacidad</th><th>Ciudad</th><th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let e of estaciones">
+      <td>{{ e.estacion_id }}</td>
+      <td>{{ e.nombre }}</td>
+      <td>{{ e.direccion }}</td>
+      <td>{{ e.capacidad }}</td>
+      <td>{{ e.ciudad }}</td>
+      <td>
+        <button class="btn-secondary" (click)="editar(e)">Editar</button>
+        <button class="btn-danger" (click)="eliminar(e.estacion_id)">Eliminar</button>
+      </td>
+    </tr>
+    <tr *ngIf="estaciones.length === 0">
+      <td colspan="6">No hay estaciones registradas.</td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,46 @@
+<h2>Alquileres</h2>
+
+<form (ngSubmit)="registrar()">
+  <select [(ngModel)]="form.cliente_id" name="cliente_id" required>
+    <option [ngValue]="undefined" disabled>Selecciona cliente</option>
+    <option *ngFor="let c of clientes" [ngValue]="c.cliente_id">{{ c.nombre }} ({{ c.documento }})</option>
+  </select>
+
+  <select [(ngModel)]="form.bicicleta_id" name="bicicleta_id" required>
+    <option [ngValue]="undefined" disabled>Selecciona bicicleta disponible</option>
+    <option *ngFor="let b of bicicletasDisponibles" [ngValue]="b.bicicleta_id">{{ b.codigo }} ({{ b.tipo }})</option>
+  </select>
+
+  <button type="submit" class="btn-primary">Registrar alquiler</button>
+</form>
+
+<p class="error-msg" *ngIf="error">{{ error }}</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th><th>Cliente</th><th>Bicicleta</th><th>Inicio</th><th>Fin</th><th>Estado</th><th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let a of alquileres">
+      <td>{{ a.alquiler_id }}</td>
+      <td>{{ a.Cliente?.nombre || a.cliente_id }}</td>
+      <td>{{ a.Bicicleta?.codigo || a.bicicleta_id }}</td>
+      <td>{{ a.fecha_inicio | date: 'short' }}</td>
+      <td>{{ a.fecha_fin ? (a.fecha_fin | date: 'short') : '—' }}</td>
+      <td>
+        <span class="badge" [ngClass]="a.fecha_fin ? 'badge-disponible' : 'badge-alquilada'">
+          {{ a.fecha_fin ? 'finalizado' : 'activo' }}
+        </span>
+      </td>
+      <td>
+        <button class="btn-primary" *ngIf="!a.fecha_fin" (click)="finalizar(a.alquiler_id)">Finalizar</button>
+        <button class="btn-danger" (click)="eliminar(a.alquiler_id)">Eliminar</button>
+      </td>
+    </tr>
+    <tr *ngIf="alquileres.length === 0">
+      <td colspan="7">No hay alquileres registrados.</td>
+    </tr>
+  </tbody>
+</table>

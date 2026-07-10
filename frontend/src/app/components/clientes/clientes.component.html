@@ -1,0 +1,37 @@
+<h2>Clientes</h2>
+
+<form (ngSubmit)="guardar()">
+  <input type="text" [(ngModel)]="form.nombre" name="nombre" placeholder="Nombre completo" required>
+  <input type="text" [(ngModel)]="form.documento" name="documento" placeholder="Documento" required>
+  <input type="text" [(ngModel)]="form.telefono" name="telefono" placeholder="Teléfono">
+  <input type="email" [(ngModel)]="form.email" name="email" placeholder="Correo electrónico">
+
+  <button type="submit" class="btn-primary">{{ editando ? 'Actualizar' : 'Agregar' }}</button>
+  <button type="button" class="btn-secondary" *ngIf="editando" (click)="cancelar()">Cancelar</button>
+</form>
+
+<p class="error-msg" *ngIf="error">{{ error }}</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th><th>Nombre</th><th>Documento</th><th>Teléfono</th><th>Email</th><th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let c of clientes">
+      <td>{{ c.cliente_id }}</td>
+      <td>{{ c.nombre }}</td>
+      <td>{{ c.documento }}</td>
+      <td>{{ c.telefono || '—' }}</td>
+      <td>{{ c.email || '—' }}</td>
+      <td>
+        <button class="btn-secondary" (click)="editar(c)">Editar</button>
+        <button class="btn-danger" (click)="eliminar(c.cliente_id)">Eliminar</button>
+      </td>
+    </tr>
+    <tr *ngIf="clientes.length === 0">
+      <td colspan="6">No hay clientes registrados.</td>
+    </tr>
+  </tbody>
+</table>

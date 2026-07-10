@@ -1,0 +1,44 @@
+<h2>Bicicletas</h2>
+
+<form (ngSubmit)="guardar()">
+  <input type="text" [(ngModel)]="form.codigo" name="codigo" placeholder="Código" required>
+
+  <select [(ngModel)]="form.tipo" name="tipo">
+    <option *ngFor="let t of tipos" [value]="t">{{ t }}</option>
+  </select>
+
+  <select [(ngModel)]="form.estado" name="estado">
+    <option *ngFor="let e of estados" [value]="e">{{ e }}</option>
+  </select>
+
+  <input type="text" [(ngModel)]="form.ubicacion_actual" name="ubicacion_actual" placeholder="Ubicación actual">
+
+  <button type="submit" class="btn-primary">{{ editando ? 'Actualizar' : 'Agregar' }}</button>
+  <button type="button" class="btn-secondary" *ngIf="editando" (click)="cancelar()">Cancelar</button>
+</form>
+
+<p class="error-msg" *ngIf="error">{{ error }}</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th><th>Código</th><th>Tipo</th><th>Estado</th><th>Ubicación</th><th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let b of bicicletas">
+      <td>{{ b.bicicleta_id }}</td>
+      <td>{{ b.codigo }}</td>
+      <td>{{ b.tipo }}</td>
+      <td><span class="badge" [ngClass]="'badge-' + b.estado">{{ b.estado }}</span></td>
+      <td>{{ b.ubicacion_actual || '—' }}</td>
+      <td>
+        <button class="btn-secondary" (click)="editar(b)">Editar</button>
+        <button class="btn-danger" (click)="eliminar(b.bicicleta_id)">Eliminar</button>
+      </td>
+    </tr>
+    <tr *ngIf="bicicletas.length === 0">
+      <td colspan="6">No hay bicicletas registradas.</td>
+    </tr>
+  </tbody>
+</table>
